@@ -1,8 +1,14 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "campus-rental-finder",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "A modern full-stack student housing platform for Kenyan universities",
+  "author": "Fredrick 'Freddy' Mbithi <fredrickmbithi@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FredrickMbithi/campus-rental-finder.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

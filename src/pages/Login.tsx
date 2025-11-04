@@ -1,3 +1,13 @@
+/**
+ * Campus Rental Finder - Login Page
+ * 
+ * 👻 Crafted by Freddy (Ghost) Mbithi
+ * 🔐 Secure authentication powered by JWT
+ * 
+ * @author Fredrick "Freddy" Mbithi
+ * @github https://github.com/FredrickMbithi
+ */
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Home } from "lucide-react";
@@ -7,23 +17,26 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { PropertyMap } from "@/components/PropertyMap";
+import { useAuth } from "@/hooks/useAuth";
 import kanguHeightsFront from "@/assets/kangu-heights-front.jpg";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState(""); // Changed from email to username
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { login } = useAuth();
 
+  // 🔥 Ghost's real authentication - connected to Django backend!
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password) {
+    if (!username || !password) {
       toast({
-        title: "Error",
+        title: "❌ Error",
         description: "Please fill in all fields",
         variant: "destructive",
       });
@@ -32,15 +45,25 @@ export default function Login() {
 
     setIsLoading(true);
 
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await login(username, password);
+      
       toast({
-        title: "Success",
-        description: "Login successful!",
+        title: "✅ Welcome Back!",
+        description: `Logged in as ${username}`,
       });
+      
       navigate("/");
-    }, 1500);
+    } catch (error: any) {
+      console.error('Login error:', error);
+      toast({
+        title: "❌ Login Failed",
+        description: error.message || "Invalid credentials. Try: david_otieno / tenant123",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const mockMapProperties = [
@@ -48,30 +71,30 @@ export default function Login() {
   ];
 
   return (
-    <div className="min-h-screen flex bg-[#A8E6CF]">
+    <div className="min-h-screen flex bg-[#9FE2BF]">
       {/* Left Side - Map & Property Image */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden p-8">
         <div className="w-full space-y-4">
           {/* Header */}
-          <div className="text-center mb-4">
+          <div className="mb-6">
             <h1 className="text-3xl font-bold text-gray-700 tracking-wider">
               CAMPUS RENTAL FINDER
             </h1>
           </div>
           
           {/* Map Section */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden h-[40%]">
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden h-[35%]">
             <PropertyMap properties={mockMapProperties} />
           </div>
           
           {/* Property Image */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden h-[50%]">
+          <div className="relative bg-white rounded-2xl shadow-xl overflow-hidden h-[55%]">
             <img
               src={kanguHeightsFront}
               alt="Kangu Heights"
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-12 left-12 bg-white/90 backdrop-blur px-4 py-2 rounded">
+            <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur px-4 py-2 rounded-lg shadow-md">
               <p className="font-bold text-primary">KANGU HEIGHTS</p>
             </div>
           </div>
@@ -79,35 +102,35 @@ export default function Login() {
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-white">
-        <div className="w-full max-w-md space-y-6 animate-fade-in">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">Sign In</h2>
-            <p className="text-muted-foreground mt-2">
-              Sign in to your Campus Rental Finder account
+      <div className="flex-1 flex items-center justify-center p-8 bg-white lg:bg-gray-50">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 space-y-6 animate-fade-in">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">Sign In</h2>
+            <p className="text-sm text-muted-foreground">
+              Sign In to your Campus Rental Finder account
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="username" className="text-sm font-medium">Username</Label>
               <Input
-                id="email"
+                id="username"
                 type="text"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Username (try: david_otieno)"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 autoFocus
-                className="transition-smooth"
+                className="h-11 transition-smooth"
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" className="text-sm font-medium">Password</Label>
                 <a
                   href="#"
-                  className="text-sm text-primary hover:underline font-medium"
+                  className="text-xs text-primary hover:underline font-medium"
                 >
                   Forgot Password?
                 </a>
@@ -119,7 +142,7 @@ export default function Login() {
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pr-10 transition-smooth"
+                  className="pr-10 h-11 transition-smooth"
                 />
                 <button
                   type="button"
@@ -137,7 +160,7 @@ export default function Login() {
 
             <Button
               type="submit"
-              className="w-full bg-primary hover:bg-primary/90 text-white"
+              className="w-full h-11 bg-primary hover:bg-primary/90 text-white font-semibold"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign In"}

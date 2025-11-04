@@ -1,3 +1,13 @@
+/**
+ * Campus Rental Finder - Registration Page
+ * 
+ * 👻 Built by Freddy (Ghost) Mbithi
+ * 🎯 Onboarding new students to their perfect home
+ * 
+ * @author Fredrick "Freddy" Mbithi
+ * @github https://github.com/FredrickMbithi
+ */
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Home } from "lucide-react";
@@ -7,12 +17,14 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { PropertyMap } from "@/components/PropertyMap";
+import { useAuth } from "@/hooks/useAuth";
 import kanguHeightsFront from "@/assets/kangu-heights-front.jpg";
 
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
+    username: "",
     fullName: "",
     email: "",
     phone: "",
@@ -23,6 +35,7 @@ export default function Register() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { register } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +60,7 @@ export default function Register() {
 
     if (!acceptTerms) {
       toast({
-        title: "Error",
+        title: "❌ Error",
         description: "Please accept the terms and conditions",
         variant: "destructive",
       });
@@ -56,14 +69,38 @@ export default function Register() {
 
     setIsLoading(true);
 
-    setTimeout(() => {
-      setIsLoading(false);
-      toast({
-        title: "Success",
-        description: "Account created successfully!",
+    // 🔥 Ghost's real registration - Django backend integration!
+    try {
+      const [firstName, ...lastNameParts] = formData.fullName.split(" ");
+      const lastName = lastNameParts.join(" ") || firstName;
+
+      await register({
+        username: formData.username,
+        email: formData.email,
+        password: formData.password,
+        password_confirm: formData.confirmPassword,
+        role: 'tenant', // Default role for registration
+        first_name: firstName,
+        last_name: lastName,
+        phone: formData.phone,
       });
-      navigate("/login");
-    }, 1500);
+
+      toast({
+        title: "✅ Welcome Aboard!",
+        description: `Account created for ${formData.username}. You're now logged in!`,
+      });
+      
+      navigate("/");
+    } catch (error: any) {
+      console.error('Registration error:', error);
+      toast({
+        title: "❌ Registration Failed",
+        description: error.message || "Could not create account. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const mockMapProperties = [
@@ -71,23 +108,30 @@ export default function Register() {
   ];
 
   return (
-    <div className="min-h-screen flex bg-[#A8E6CF]">
+    <div className="min-h-screen flex bg-[#9FE2BF]">
       {/* Left Side - Map & Property Image */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden p-8">
         <div className="w-full space-y-4">
+          {/* Header */}
+          <div className="mb-6">
+            <h1 className="text-3xl font-bold text-gray-700 tracking-wider">
+              CAMPUS RENTAL FINDER
+            </h1>
+          </div>
+          
           {/* Map Section */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden h-[45%]">
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden h-[35%]">
             <PropertyMap properties={mockMapProperties} />
           </div>
           
           {/* Property Image */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden h-[52%]">
+          <div className="relative bg-white rounded-2xl shadow-xl overflow-hidden h-[55%]">
             <img
               src={kanguHeightsFront}
               alt="Kangu Heights"
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-12 left-12 bg-white/90 backdrop-blur px-4 py-2 rounded">
+            <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur px-4 py-2 rounded-lg shadow-md">
               <p className="font-bold text-primary">KANGU HEIGHTS</p>
             </div>
           </div>
@@ -95,52 +139,67 @@ export default function Register() {
       </div>
 
       {/* Right Side - Register Form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-white">
-        <div className="w-full max-w-md space-y-6 animate-fade-in">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">Sign Up</h2>
-            <p className="text-muted-foreground mt-2">
-              Sign up to your Campus Rental Finder account
+      <div className="flex-1 flex items-center justify-center p-8 bg-white lg:bg-gray-50">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 space-y-6 animate-fade-in">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">Sign Up</h2>
+            <p className="text-sm text-muted-foreground">
+              Create your Campus Rental Finder account
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="fullName">Full Name</Label>
+              <Label htmlFor="username" className="text-sm font-medium">Username</Label>
+              <Input
+                id="username"
+                type="text"
+                placeholder="Username (e.g., john_doe)"
+                value={formData.username}
+                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                autoFocus
+                className="h-11"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="fullName" className="text-sm font-medium">Full Name</Label>
               <Input
                 id="fullName"
                 type="text"
-                placeholder="Full Name"
+                placeholder="John Doe"
                 value={formData.fullName}
                 onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                autoFocus
+                className="h-11"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-sm font-medium">Email</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="Email"
+                placeholder="john@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="h-11"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone Number (Optional)</Label>
+              <Label htmlFor="phone" className="text-sm font-medium">Phone Number (Optional)</Label>
               <Input
                 id="phone"
                 type="tel"
-                placeholder="Phone Number"
+                placeholder="+254 7XX XXX XXX"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="h-11"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-sm font-medium">Password</Label>
               <div className="relative">
                 <Input
                   id="password"
