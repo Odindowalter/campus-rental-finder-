@@ -19,7 +19,7 @@ const mockProperties = [
   {
     id: 1,
     title: "Royal Palm - Studio Unit",
-    price: 850,
+    price: 4800,
     location: "0.5 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
@@ -38,7 +38,7 @@ const mockProperties = [
   {
     id: 2,
     title: "Kangu Heights - 2BR Apartment",
-    price: 1400,
+    price: 5400,
     location: "1.2 mi from Main Campus",
     bedrooms: 2,
     bathrooms: 2,
@@ -57,7 +57,7 @@ const mockProperties = [
   {
     id: 3,
     title: "Royal Palm - Furnished Kitchen Unit",
-    price: 950,
+    price: 5000,
     location: "0.3 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
@@ -76,7 +76,7 @@ const mockProperties = [
   {
     id: 4,
     title: "King and Queens - Premium Residence",
-    price: 1850,
+    price: 5500,
     location: "0.8 mi from Main Campus",
     bedrooms: 3,
     bathrooms: 2,
@@ -103,7 +103,7 @@ const mockProperties = [
   {
     id: 5,
     title: "Neema Courts - Modern Studio",
-    price: 950,
+    price: 5000,
     location: "1.5 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
@@ -122,7 +122,7 @@ const mockProperties = [
   {
     id: 6,
     title: "King and Queens - Spacious Room",
-    price: 750,
+    price: 4700,
     location: "0.8 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
@@ -141,7 +141,7 @@ const mockProperties = [
   {
     id: 7,
     title: "Neema Courts - Main Building",
-    price: 1100,
+    price: 5200,
     location: "1.5 mi from Main Campus",
     bedrooms: 2,
     bathrooms: 1,
@@ -160,7 +160,7 @@ const mockProperties = [
   {
     id: 8,
     title: "Kangu Heights - Front Units",
-    price: 1200,
+    price: 5300,
     location: "1.0 mi from Main Campus",
     bedrooms: 2,
     bathrooms: 1,
@@ -181,9 +181,10 @@ const mockProperties = [
 export default function Index() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
-  const [priceRange, setPriceRange] = useState([0, 5000]);
+  const [priceRange, setPriceRange] = useState([4500, 5500]);
   const [propertyType, setPropertyType] = useState("all");
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
+  const [distance, setDistance] = useState(10);
   const [selectedProperty, setSelectedProperty] = useState<
     (typeof mockProperties)[0] | null
   >(null);
@@ -203,8 +204,13 @@ export default function Index() {
       selectedAmenities.every((amenity) =>
         property.amenities.includes(amenity)
       );
+    
+    // Extract distance from location string (e.g., "0.5 mi" -> 0.8 km)
+    const distanceMatch = property.location.match(/(\d+\.?\d*)\s*mi/);
+    const propertyDistance = distanceMatch ? parseFloat(distanceMatch[1]) * 1.6 : 0;
+    const matchesDistance = propertyDistance <= distance;
 
-    return matchesSearch && matchesPrice && matchesType && matchesAmenities;
+    return matchesSearch && matchesPrice && matchesType && matchesAmenities && matchesDistance;
   });
 
   const handleViewDetails = (property: (typeof mockProperties)[0]) => {
@@ -262,6 +268,8 @@ export default function Index() {
             setPropertyType={setPropertyType}
             selectedAmenities={selectedAmenities}
             setSelectedAmenities={setSelectedAmenities}
+            distance={distance}
+            setDistance={setDistance}
           />
         </div>
 
@@ -298,9 +306,10 @@ export default function Index() {
               className="mt-4"
               onClick={() => {
                 setSearchQuery("");
-                setPriceRange([0, 5000]);
+                setPriceRange([4500, 5500]);
                 setPropertyType("all");
                 setSelectedAmenities([]);
+                setDistance(10);
               }}
             >
               Clear Filters

@@ -28,6 +28,8 @@ interface SearchFiltersProps {
   setPropertyType: (value: string) => void;
   selectedAmenities: string[];
   setSelectedAmenities: (value: string[]) => void;
+  distance: number;
+  setDistance: (value: number) => void;
 }
 
 const amenitiesList = [
@@ -50,6 +52,8 @@ export const SearchFilters = ({
   setPropertyType,
   selectedAmenities,
   setSelectedAmenities,
+  distance,
+  setDistance,
 }: SearchFiltersProps) => {
   const toggleAmenity = (amenity: string) => {
     setSelectedAmenities(
@@ -100,14 +104,28 @@ export const SearchFilters = ({
 
               <div className="space-y-4">
                 <Label>
-                  Price Range: ${priceRange[0]} - ${priceRange[1]}
+                  Price Range: KES {priceRange[0]} - KES {priceRange[1]}
                 </Label>
                 <Slider
-                  min={0}
-                  max={5000}
+                  min={4500}
+                  max={5500}
                   step={100}
                   value={priceRange}
                   onValueChange={setPriceRange}
+                  className="w-full"
+                />
+              </div>
+
+              <div className="space-y-4">
+                <Label>
+                  Distance from Campus: {distance} km
+                </Label>
+                <Slider
+                  min={0}
+                  max={10}
+                  step={0.5}
+                  value={[distance]}
+                  onValueChange={(value) => setDistance(value[0])}
                   className="w-full"
                 />
               </div>
@@ -151,8 +169,10 @@ export const SearchFilters = ({
           </SelectContent>
         </Select>
 
-        <div className="flex-1 text-sm text-muted-foreground flex items-center">
-          Price: ${priceRange[0]} - ${priceRange[1]}
+        <div className="flex-1 text-sm text-muted-foreground flex items-center gap-4">
+          <span>Price: KES {priceRange[0]} - KES {priceRange[1]}</span>
+          <span>•</span>
+          <span>Distance: ≤ {distance} km</span>
         </div>
       </div>
     </div>

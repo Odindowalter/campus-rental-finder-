@@ -99,7 +99,7 @@ export const PropertyCard = ({
 
           <div className="flex items-center justify-between pt-2 border-t">
             <div>
-              <span className="text-2xl font-bold text-primary">${price}</span>
+              <span className="text-2xl font-bold text-primary">KES {price}</span>
               <span className="text-muted-foreground text-sm">/month</span>
             </div>
             <Button size="sm" className="gradient-primary border-0">

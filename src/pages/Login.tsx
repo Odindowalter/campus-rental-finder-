@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { PropertyMap } from "@/components/PropertyMap";
+import kanguHeightsFront from "@/assets/kangu-heights-front.jpg";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -41,41 +43,58 @@ export default function Login() {
     }, 1500);
   };
 
+  const mockMapProperties = [
+    { id: 1, title: "Kangu Heights", location: "Near Campus", coordinates: [-1.286, 36.817] as [number, number] },
+  ];
+
   return (
-    <div className="min-h-screen flex">
-      {/* Left Side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 gradient-primary relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-grid-pattern"></div>
-        </div>
-        <div className="relative z-10 flex flex-col justify-center items-center text-center p-12 text-white">
-          <div className="animate-float">
-            <Home className="h-24 w-24 mb-6" />
+    <div className="min-h-screen flex bg-[#A8E6CF]">
+      {/* Left Side - Map & Property Image */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden p-8">
+        <div className="w-full space-y-4">
+          {/* Header */}
+          <div className="text-center mb-4">
+            <h1 className="text-3xl font-bold text-gray-700 tracking-wider">
+              CAMPUS RENTAL FINDER
+            </h1>
           </div>
-          <h1 className="text-5xl font-bold mb-4">Campus Rental Finder</h1>
-          <p className="text-xl opacity-90 max-w-md">
-            Find your perfect student accommodation near campus with ease
-          </p>
+          
+          {/* Map Section */}
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden h-[40%]">
+            <PropertyMap properties={mockMapProperties} />
+          </div>
+          
+          {/* Property Image */}
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden h-[50%]">
+            <img
+              src={kanguHeightsFront}
+              alt="Kangu Heights"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute bottom-12 left-12 bg-white/90 backdrop-blur px-4 py-2 rounded">
+              <p className="font-bold text-primary">KANGU HEIGHTS</p>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-background">
-        <div className="w-full max-w-md space-y-8 animate-fade-in">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight">Welcome back</h2>
+      <div className="flex-1 flex items-center justify-center p-8 bg-white">
+        <div className="w-full max-w-md space-y-6 animate-fade-in">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">Sign In</h2>
             <p className="text-muted-foreground mt-2">
-              Sign in to your account to continue
+              Sign in to your Campus Rental Finder account
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email / Username</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="text"
-                placeholder="Enter your email or username"
+                placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoFocus
@@ -84,12 +103,20 @@ export default function Login() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password">Password</Label>
+                <a
+                  href="#"
+                  className="text-sm text-primary hover:underline font-medium"
+                >
+                  Forgot Password?
+                </a>
+              </div>
               <div className="relative">
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
+                  placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="pr-10 transition-smooth"
@@ -108,33 +135,9 @@ export default function Login() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="remember"
-                  checked={rememberMe}
-                  onCheckedChange={(checked) =>
-                    setRememberMe(checked as boolean)
-                  }
-                />
-                <label
-                  htmlFor="remember"
-                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
-                >
-                  Remember me
-                </label>
-              </div>
-              <a
-                href="#"
-                className="text-sm text-primary hover:underline font-medium"
-              >
-                Forgot password?
-              </a>
-            </div>
-
             <Button
               type="submit"
-              className="w-full gradient-primary border-0"
+              className="w-full bg-primary hover:bg-primary/90 text-white"
               disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign In"}
@@ -145,8 +148,8 @@ export default function Login() {
                 <span className="w-full border-t" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">
-                  Or continue with
+                <span className="bg-white px-2 text-muted-foreground">
+                  Or Continue With
                 </span>
               </div>
             </div>
@@ -170,17 +173,18 @@ export default function Login() {
                   fill="#EA4335"
                 />
               </svg>
-              Sign in with Google
+              Sign up with Google
             </Button>
           </form>
 
           <div className="text-center text-sm">
-            <span className="text-muted-foreground">
-              Don't have an account?{" "}
-            </span>
-            <a href="#" className="text-primary hover:underline font-medium">
-              Sign up
-            </a>
+            <span className="text-muted-foreground">Don't have an account? </span>
+            <button
+              onClick={() => navigate("/register")}
+              className="text-primary hover:underline font-medium"
+            >
+              Sign Up
+            </button>
           </div>
 
           <div className="text-center">
