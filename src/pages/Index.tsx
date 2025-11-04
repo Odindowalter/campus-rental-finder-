@@ -5,22 +5,30 @@ import { PropertyCard } from "@/components/PropertyCard";
 import { SearchFilters } from "@/components/SearchFilters";
 import { PropertyDetailModal } from "@/components/PropertyDetailModal";
 import { Home, LogIn, User } from "lucide-react";
+import royalPalm1 from "@/assets/royal-palm-1.jpg";
+import kanguHeightsExterior from "@/assets/kangu-heights-exterior.jpg";
+import royalPalmKitchen from "@/assets/royal-palm-kitchen.jpg";
+import kingQueensExterior from "@/assets/king-queens-exterior.jpg";
+import neemaCourtsInterior from "@/assets/neema-courts-interior.jpg";
+import kingQueensRoom from "@/assets/king-queens-room.jpg";
+import neemaCourtsExterior from "@/assets/neema-courts-exterior.jpg";
+import kanguHeightsFront from "@/assets/kangu-heights-front.jpg";
 
-// Mock data
+// Property listings
 const mockProperties = [
   {
     id: 1,
-    title: "Modern Studio Near Campus",
+    title: "Royal Palm - Studio Unit",
     price: 850,
     location: "0.5 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
     area: 450,
-    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80",
+    image: royalPalm1,
     amenities: ["WiFi", "Parking", "Laundry", "Security"],
     type: "Studio",
     description:
-      "Cozy studio apartment perfect for students. Located within walking distance of campus with all utilities included. Features modern furnishings and high-speed internet.",
+      "Modern studio apartment at Royal Palm with excellent amenities. Perfect location within walking distance of campus with all utilities included.",
     landlord: {
       name: "John Smith",
       email: "john.smith@example.com",
@@ -29,17 +37,17 @@ const mockProperties = [
   },
   {
     id: 2,
-    title: "Spacious 2BR Apartment",
+    title: "Kangu Heights - 2BR Apartment",
     price: 1400,
     location: "1.2 mi from Main Campus",
     bedrooms: 2,
     bathrooms: 2,
     area: 850,
-    image: "https://images.unsplash.com/photo-1502672260066-6bc35f0af07e?w=800&auto=format&fit=crop&q=80",
+    image: kanguHeightsExterior,
     amenities: ["WiFi", "Gym", "Pool", "Parking", "Furnished"],
     type: "Apartment",
     description:
-      "Beautiful 2-bedroom apartment with modern amenities. Perfect for sharing with a roommate. Includes access to gym and pool facilities.",
+      "Spacious 2-bedroom apartment at Kangu Heights. Modern building with excellent security and facilities. Perfect for sharing with a roommate.",
     landlord: {
       name: "Sarah Johnson",
       email: "sarah.j@example.com",
@@ -48,17 +56,17 @@ const mockProperties = [
   },
   {
     id: 3,
-    title: "Affordable Shared Room",
-    price: 450,
+    title: "Royal Palm - Furnished Kitchen Unit",
+    price: 950,
     location: "0.3 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
-    area: 300,
-    image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&auto=format&fit=crop&q=80",
-    amenities: ["WiFi", "Laundry", "Kitchen Access"],
-    type: "Shared",
+    area: 500,
+    image: royalPalmKitchen,
+    amenities: ["WiFi", "Laundry", "Kitchen", "Furnished"],
+    type: "Apartment",
     description:
-      "Budget-friendly shared accommodation ideal for students. Clean, safe, and close to campus. Great community atmosphere.",
+      "Beautiful 1-bedroom unit at Royal Palm with fully furnished kitchen. Clean, safe, and close to campus. Great for students who love to cook.",
     landlord: {
       name: "Michael Chen",
       email: "m.chen@example.com",
@@ -67,13 +75,13 @@ const mockProperties = [
   },
   {
     id: 4,
-    title: "Luxury Student Housing",
+    title: "King and Queens - Premium Residence",
     price: 1850,
     location: "0.8 mi from Main Campus",
     bedrooms: 3,
     bathrooms: 2,
     area: 1200,
-    image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&auto=format&fit=crop&q=80",
+    image: kingQueensExterior,
     amenities: [
       "WiFi",
       "Parking",
@@ -85,7 +93,7 @@ const mockProperties = [
     ],
     type: "House",
     description:
-      "Premium student housing with all amenities included. Perfect for group living with spacious rooms and modern facilities.",
+      "Luxury residence at King and Queens with all premium amenities. Spacious 3-bedroom house perfect for group living with modern facilities.",
     landlord: {
       name: "Emily Rodriguez",
       email: "e.rodriguez@example.com",
@@ -94,17 +102,17 @@ const mockProperties = [
   },
   {
     id: 5,
-    title: "Cozy 1BR with Balcony",
+    title: "Neema Courts - Modern Studio",
     price: 950,
     location: "1.5 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
     area: 550,
-    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format&fit=crop&q=80",
+    image: neemaCourtsInterior,
     amenities: ["WiFi", "Parking", "Furnished", "Air Conditioning"],
-    type: "Apartment",
+    type: "Studio",
     description:
-      "Charming one-bedroom apartment with a private balcony. Quiet neighborhood with easy access to public transport.",
+      "Contemporary studio apartment at Neema Courts with modern interior design. Quiet neighborhood with easy access to public transport.",
     landlord: {
       name: "David Park",
       email: "d.park@example.com",
@@ -113,21 +121,59 @@ const mockProperties = [
   },
   {
     id: 6,
-    title: "Budget Studio Apartment",
-    price: 650,
-    location: "2.0 mi from Main Campus",
+    title: "King and Queens - Spacious Room",
+    price: 750,
+    location: "0.8 mi from Main Campus",
     bedrooms: 1,
     bathrooms: 1,
     area: 400,
-    image: "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&auto=format&fit=crop&q=80",
-    amenities: ["WiFi", "Laundry", "Kitchen"],
-    type: "Studio",
+    image: kingQueensRoom,
+    amenities: ["WiFi", "Laundry", "Kitchen", "Security"],
+    type: "Apartment",
     description:
-      "Affordable studio perfect for students on a budget. Basic amenities with reliable internet and laundry facilities.",
+      "Comfortable single room at King and Queens. Perfect for students seeking quality accommodation with reliable amenities.",
     landlord: {
       name: "Lisa Wang",
       email: "l.wang@example.com",
       phone: "+1 (555) 678-9012",
+    },
+  },
+  {
+    id: 7,
+    title: "Neema Courts - Main Building",
+    price: 1100,
+    location: "1.5 mi from Main Campus",
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 700,
+    image: neemaCourtsExterior,
+    amenities: ["WiFi", "Parking", "Security", "Laundry"],
+    type: "Apartment",
+    description:
+      "Well-maintained 2-bedroom apartment in Neema Courts main building. Secure compound with ample parking and great community atmosphere.",
+    landlord: {
+      name: "Robert Brown",
+      email: "r.brown@example.com",
+      phone: "+1 (555) 789-0123",
+    },
+  },
+  {
+    id: 8,
+    title: "Kangu Heights - Front Units",
+    price: 1200,
+    location: "1.0 mi from Main Campus",
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 800,
+    image: kanguHeightsFront,
+    amenities: ["WiFi", "Parking", "Security", "Water", "Furnished"],
+    type: "Apartment",
+    description:
+      "Prime front-facing units at Kangu Heights. Modern 2-bedroom apartments with excellent natural lighting and secure parking.",
+    landlord: {
+      name: "Patricia Green",
+      email: "p.green@example.com",
+      phone: "+1 (555) 890-1234",
     },
   },
 ];
